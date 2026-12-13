@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>高雄海祥水族｜HAI XIANG AQUARIUM 進口精品蘭壽專賣</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepbg: '#060B14',
+            deepcard: '#0F172A',
+            deepsurface: '#162238',
+            warmgold: '#D4AF37',
+            champagne: '#FDE68A',
+            ranchured: '#C81E1E',
+            linegreen: '#06C755',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 28px rgba(212, 175, 55, 0.22)',
+            'red-glow': '0 0 24px rgba(200, 30, 30, 0.28)',
+            'line-glow': '0 0 18px rgba(6, 199, 85, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060B14;
+      color: #F8FAFC;
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      overflow-x: hidden;
+      padding-bottom: 92px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060B14; }
+    ::-webkit-scrollbar-thumb { background: #263859; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+    /* Ambient Deep Ocean & Warm Gold Background */
+    .bg-luxury-ocean {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(200, 30, 30, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 80% 5%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #060B14 0%, #091224 55%, #060B14 100%);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 55%, #B45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FDE68A 0%, #D4AF37 58%, #B45309 100%);
+      color: #060B14;
+    }
+    .btn-gold:hover { filter: brightness(1.07); }
+
+    @keyframes toastSlideIn {
+      from { transform: translate(-50%, -120%); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-enter { animation: toastSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="bg-deepbg bg-luxury-ocean min-h-screen selection:bg-warmgold/30 selection:text-champagne">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ==================== CUSTOM MODAL (NO ALERT/CONFIRM) ==================== -->
+  <div id="infoModal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="bg-deepcard border border-warmgold/45 rounded-3xl max-w-md w-full p-6 shadow-gold-glow relative">
+      <button type="button" onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white w-9 h-9 rounded-full bg-deepsurface flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-12 h-12 rounded-2xl bg-linegreen/20 border border-linegreen/45 flex items-center justify-center text-linegreen text-2xl mb-4">
+        <i class="fa-brands fa-line"></i>
+      </div>
+      <h3 id="modalTitle" class="text-xl font-black text-white mb-2">提示資訊</h3>
+      <div id="modalBody" class="text-sm text-gray-300 leading-relaxed mb-6"></div>
+      <div id="modalActions" class="flex flex-wrap justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-deepbg/92 backdrop-blur-lg border-b border-warmgold/25">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Avatar (Uncropped Rounded Square with object-contain) & Title -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-white p-0.5 border border-warmgold/70 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
+          <img
+            src="1000137127.jpg"
+            alt="高雄海祥水族"
+            class="w-full h-full object-contain"
+            onerror="handleAvatarFallback(this, 'sm')"
+          />
+        </div>
+        <div>
+          <div class="font-black text-base sm:text-lg tracking-wide text-white leading-tight group-hover:text-champagne transition">高雄海祥水族</div>
+          <div class="text-[10px] sm:text-xs font-bold tracking-widest text-warmgold">HAI XIANG AQUARIUM</div>
+        </div>
+      </a>
+
+      <!-- Quick Navigation (Desktop) -->
+      <nav class="hidden md:flex items-center gap-1.5 text-xs font-bold">
+        <a href="#about" class="px-3 py-2 rounded-xl text-gray-300 hover:text-champagne hover:bg-deepsurface/80 transition">營業時間與聯絡</a>
+        <a href="#videos" class="px-3 py-2 rounded-xl text-gray-300 hover:text-champagne hover:bg-deepsurface/80 transition">養魚影音指南</a>
+        <a href="#delivery" class="px-3 py-2 rounded-xl text-gray-300 hover:text-champagne hover:bg-deepsurface/80 transition">取貨與寄送指南</a>
+        <a href="#reserve" class="px-3 py-2 rounded-xl text-gray-300 hover:text-champagne hover:bg-deepsurface/80 transition">一鍵預約賞魚</a>
+      </nav>
+
+      <!-- Live Business Status + Copy Business Card -->
+      <div class="flex items-center gap-2">
+        <div id="liveOpenStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-deepsurface border border-white/15 text-[11px] font-bold">
+          <span class="w-2 h-2 rounded-full bg-warmgold animate-pulse"></span>
+          <span>14:00 - 20:30</span>
+        </div>
+        <button type="button" onclick="copyFullBusinessCard()" class="px-3 py-1.5 rounded-xl bg-warmgold/15 hover:bg-warmgold/30 border border-warmgold/45 text-champagne text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+          <i class="fa-regular fa-address-card"></i>
+          <span class="hidden sm:inline">複製完整名片</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top" class="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-10 sm:space-y-12">
+
+    <!-- ==================== 1. HERO BRAND SHOWCASE ==================== -->
+    <section class="relative bg-deepcard/95 border border-warmgold/35 rounded-3xl p-6 sm:p-10 shadow-gold-glow overflow-hidden">
+      <div class="absolute -top-28 -left-28 w-72 h-72 bg-ranchured/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-28 -right-28 w-72 h-72 bg-warmgold/12 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left: Uncropped Original Avatar Container (object-contain, no circular crop) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-white p-1.5 border-2 border-warmgold/80 shadow-red-glow flex items-center justify-center overflow-hidden">
+            <img
+              src="1000137127.jpg"
+              alt="高雄海祥水族 品牌頭像"
+              class="w-full h-full object-contain"
+              onerror="handleAvatarFallback(this, 'lg')"
+            />
+          </div>
+          <div id="avatarFolderHint" class="hidden mt-2 text-[11px] text-amber-300 text-center bg-amber-500/15 border border-amber-500/35 rounded-xl px-3 py-1.5">
+            提示：請將 <span class="font-mono font-bold">1000137127.jpg</span> 與本網頁放在同一個資料夾內即可顯示原圖
+          </div>
+          <div class="mt-4 px-4 py-1.5 rounded-full bg-deepbg border border-warmgold/50 text-champagne text-xs font-black tracking-wider">
+            <i class="fa-solid fa-crown text-warmgold mr-1.5"></i>主打魚種：進口精品蘭壽
+          </div>
+        </div>
+
+        <!-- Right: Brand Introduction & Core Value Props -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="px-3 py-1 rounded-full bg-ranchured/20 border border-ranchured/45 text-rose-200 text-xs font-bold">
+              <i class="fa-solid fa-location-dot mr-1 text-rose-400"></i>高雄市左營區實體店面
+            </span>
+            <span class="px-3 py-1 rounded-full bg-warmgold/15 border border-warmgold/40 text-champagne text-xs font-bold">
+              <i class="fa-solid fa-award mr-1 text-warmgold"></i>進口精品蘭壽專賣
+            </span>
+          </div>
+
+          <div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+              高雄海祥水族
+              <span class="block text-lg sm:text-2xl font-extrabold text-gold-gradient tracking-widest mt-1">HAI XIANG AQUARIUM</span>
+            </h1>
+          </div>
+
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+            專營<strong class="text-white font-bold">進口精品蘭壽</strong>，堅持親手嚴選體態飽滿、背線圓潤、游姿穩健的優質個體。歡迎全國魚友蒞臨<strong class="text-champagne font-bold">實體店面現場賞魚</strong>，外縣市亦提供專業打包<strong class="text-white font-bold">黑貓宅配</strong>與<strong class="text-white font-bold">空軍一號當日達</strong>寄送服務，付款支持現金及轉帳。
+          </p>
+
+          <!-- 3 Core Selling Points Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div class="bg-deepsurface/90 border border-warmgold/30 rounded-2xl p-3.5 flex items-center sm:flex-col sm:text-center gap-3 sm:gap-1.5">
+              <div class="w-10 h-10 rounded-xl bg-warmgold/15 text-warmgold flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-store"></i>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-black text-white">實體店面現場賞魚</div>
+                <div class="text-[11px] text-gray-400 mt-0.5">左營門市親挑愛魚</div>
+              </div>
+            </div>
+
+            <div class="bg-deepsurface/90 border border-warmgold/30 rounded-2xl p-3.5 flex items-center sm:flex-col sm:text-center gap-3 sm:gap-1.5">
+              <div class="w-10 h-10 rounded-xl bg-warmgold/15 text-warmgold flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-black text-white">可宅配可空軍一號</div>
+                <div class="text-[11px] text-gray-400 mt-0.5">純氧保麗龍安心寄送</div>
+              </div>
+            </div>
+
+            <div class="bg-deepsurface/90 border border-warmgold/30 rounded-2xl p-3.5 flex items-center sm:flex-col sm:text-center gap-3 sm:gap-1.5">
+              <div class="w-10 h-10 rounded-xl bg-warmgold/15 text-warmgold flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-black text-white">支持現金及轉帳</div>
+                <div class="text-[11px] text-gray-400 mt-0.5">現場與寄送皆便利</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#reserve" class="px-6 py-3.5 rounded-2xl btn-gold font-black text-sm sm:text-base shadow-gold-glow transition active:scale-[0.98] flex items-center gap-2">
+              <i class="fa-brands fa-line text-lg"></i> 一鍵預約賞魚 / 問魚
+            </a>
+            <a href="#videos" class="px-5 py-3.5 rounded-2xl bg-deepsurface hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition flex items-center gap-2">
+              <i class="fa-brands fa-youtube text-rose-500 text-lg"></i> 觀看養魚影音指南
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STORE HOURS, RESERVATION & OFFICIAL CHANNELS ==================== -->
+    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Business Hours & Reservation Reminder -->
+      <div class="lg:col-span-6 bg-deepcard border border-warmgold/35 rounded-3xl p-6 sm:p-7 shadow-gold-glow flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warmgold/15 border border-warmgold/40 text-champagne text-xs font-bold">
+            <i class="fa-regular fa-clock"></i> 營業時間與賞魚預約提醒
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">每日 <span class="text-gold-gradient">14:00 – 20:30</span></h2>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            為確保每位來訪魚友都能享有完善的賞魚空間與專人細心解說，若您預計於假日來店或從外縣市專程南下，請先透過 LINE 或電話與老闆確認預約！
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-warmgold/15 border border-warmgold/50">
+            <div class="w-11 h-11 rounded-xl bg-warmgold/25 text-champagne flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div>
+              <div class="text-base font-black text-champagne">假日建議提前預約</div>
+              <div class="text-xs text-gray-300 mt-0.5">假日賞魚人潮較多，提前預約可為您預留專屬賞魚時段</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-ranchured/15 border border-ranchured/45">
+            <div class="w-11 h-11 rounded-xl bg-ranchured/25 text-rose-300 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            <div>
+              <div class="text-base font-black text-rose-200">遠道而來建議預約！</div>
+              <div class="text-xs text-gray-300 mt-0.5">外縣市遠道專程前來，務必先聯繫老闆確認在店狀況以免撲空</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Contact & Permanent Official Channels -->
+      <div class="lg:col-span-6 bg-deepcard border border-white/15 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-gray-200 text-xs font-bold">
+            <i class="fa-solid fa-compass text-warmgold"></i> 永久官方聯絡通道
+          </div>
+          <h2 class="text-2xl font-black text-white">聯絡海祥老闆 ＆ 門市資訊</h2>
+
+          <div class="space-y-3 pt-1 text-sm">
+            <!-- Address -->
+            <div class="p-3.5 rounded-2xl bg-deepsurface/90 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot text-warmgold text-lg mt-0.5"></i>
+                <div>
+                  <div class="text-xs text-gray-400">店家地址</div>
+                  <div class="font-bold text-white">高雄市左營區文恩路 20 號 1 樓</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyText('高雄市左營區文恩路20號1樓', '店家地址')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-gray-200 font-bold transition">複製</button>
+                <a href="https://www.google.com/maps/search/?api=1&query=高雄市左營區文恩路20號1樓" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl btn-gold text-xs font-black transition">
+                  <i class="fa-solid fa-diamond-turn-right mr-1"></i>Google 地圖
+                </a>
+              </div>
+            </div>
+
+            <!-- Owner LINE -->
+            <div class="p-3.5 rounded-2xl bg-deepsurface/90 border border-linegreen/40 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <i class="fa-brands fa-line text-linegreen text-2xl"></i>
+                <div>
+                  <div class="text-xs text-gray-400">老闆 LINE ID</div>
+                  <div class="font-black text-linegreen text-base tracking-wider font-mono">0987300195</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyText('0987300195', '老闆 LINE ID')" class="px-2.5 py-1.5 rounded-xl bg-linegreen/20 hover:bg-linegreen/35 border border-linegreen/40 text-xs text-emerald-300 font-bold transition">複製 ID</button>
+                <a href="https://line.me/ti/p/~0987300195" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-linegreen hover:brightness-110 text-white text-xs font-black transition">加老闆好友</a>
+              </div>
+            </div>
+
+            <!-- Owner Phone -->
+            <div class="p-3.5 rounded-2xl bg-deepsurface/90 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <i class="fa-solid fa-phone-volume text-warmgold text-lg"></i>
+                <div>
+                  <div class="text-xs text-gray-400">老闆電話</div>
+                  <div class="font-black text-white text-base tracking-wider font-mono">0987-300-195</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyText('0987300195', '老闆電話')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-gray-200 font-bold transition">複製</button>
+                <a href="tel:0987300195" class="px-3 py-1.5 rounded-xl bg-warmgold/20 hover:bg-warmgold/35 border border-warmgold/50 text-champagne text-xs font-black transition">
+                  <i class="fa-solid fa-phone mr-1"></i>立即撥號
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FB Official & YouTube Channel Buttons -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <a href="https://www.facebook.com/share/1A6ugsyPRE/" target="_blank" rel="noopener" class="py-3 px-4 rounded-2xl bg-[#1877F2]/20 hover:bg-[#1877F2]/35 border border-[#1877F2]/50 text-blue-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-brands fa-facebook text-lg text-[#3b82f6]"></i>
+            <span>FB 官網粉專</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-75"></i>
+          </a>
+          <a href="https://youtube.com/@neng1031?si=3W0owg5fNAWjvwI-" target="_blank" rel="noopener" class="py-3 px-4 rounded-2xl bg-[#FF0000]/20 hover:bg-[#FF0000]/35 border border-[#FF0000]/50 text-rose-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-brands fa-youtube text-lg text-[#ef4444]"></i>
+            <span>YouTube 頻道</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-75"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SMOOTH YOUTUBE FACADE GUIDE SECTION ==================== -->
+    <section id="videos" class="bg-deepcard border border-warmgold/35 rounded-3xl p-6 sm:p-8 shadow-gold-glow space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold mb-2">
+            <i class="fa-brands fa-youtube text-rose-500"></i> 海祥水族養魚知識庫
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">金魚飼養 ＆ 挑魚必看影音指南</h2>
+          <!-- Required Disclaimer Directly Below Title -->
+          <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs sm:text-sm font-bold">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>影片內容僅供參考</span>
+          </div>
+        </div>
+
+        <a href="https://youtube.com/@neng1031?si=3W0owg5fNAWjvwI-" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-deepsurface hover:bg-white/10 border border-white/15 text-xs font-bold text-gray-200 transition flex items-center gap-1.5">
+          <i class="fa-brands fa-youtube text-rose-500 text-sm"></i>
+          <span>訂閱海祥 YouTube 頻道</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+        </a>
+      </div>
+
+      <!-- Main Facade Lightweight Player & Key Takeaways -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-deepsurface/75 border border-white/10 rounded-2xl p-4 sm:p-6 items-center">
+        <!-- Left 7 Cols: High-Res Thumbnail Facade -> Click-to-Play Iframe -->
+        <div class="lg:col-span-7 space-y-3">
+          <div id="videoStageContainer" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-warmgold/40 shadow-xl">
+            <!-- Rendered smoothly by renderActiveVideoStage() -->
+          </div>
+
+          <!-- Prominent Fallback Button to Open in YouTube App -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <a id="activeVideoAppBtn" href="https://youtu.be/b_lnPifnIQk?si=24W07NJqnmvqQmgh" target="_blank" rel="noopener" class="flex-1 min-w-[220px] py-2.5 px-4 rounded-xl bg-[#FF0000]/20 hover:bg-[#FF0000]/35 border border-[#FF0000]/50 text-rose-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-youtube text-lg text-[#ef4444]"></i>
+              <span>↗ 前往 YouTube App 觀看（順暢全螢幕）</span>
+            </a>
+            <button type="button" onclick="copyActiveVideoUrl()" class="py-2.5 px-3.5 rounded-xl bg-deepbg hover:bg-white/10 border border-white/15 text-xs font-bold text-gray-300 transition">
+              <i class="fa-solid fa-share-nodes mr-1"></i>複製影片連結
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Video Summary & Key Points -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-2">
+            <span id="activeVideoBadge" class="px-3 py-1 rounded-full btn-gold text-xs font-black">教學影片 01</span>
+            <span id="activeVideoDurationBadge" class="px-2.5 py-1 rounded-full bg-deepbg border border-white/15 text-xs font-mono text-gray-300">06:01</span>
+          </div>
+
+          <h3 id="activeVideoTitle" class="text-xl sm:text-2xl font-black text-white">如何照顧金魚</h3>
+
+          <div class="bg-deepbg/80 border border-white/10 rounded-2xl p-4 space-y-2.5">
+            <div class="text-xs font-bold text-champagne flex items-center gap-1.5">
+              <i class="fa-solid fa-lightbulb text-warmgold"></i> 本集重點摘要：
+            </div>
+            <ul id="activeVideoPoints" class="space-y-2.5 text-xs sm:text-sm text-gray-300 leading-relaxed"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom 3 Large Touch-Friendly Video Switcher Cards -->
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-gray-400 flex items-center gap-1.5">
+          <i class="fa-solid fa-hand-pointer text-warmgold"></i> 點擊下方卡片快速切換教學影片：
+        </div>
+        <div id="videoSelectorGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE DELIVERY & PAYMENT GUIDE ==================== -->
+    <section id="delivery" class="bg-deepcard border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-warmgold tracking-wider uppercase">DELIVERY & PAYMENT</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">取貨與寄送方式互動指南</h2>
+        </div>
+        <div class="px-3.5 py-1.5 rounded-xl bg-deepsurface border border-warmgold/35 text-xs font-bold text-champagne">
+          <i class="fa-solid fa-wallet text-warmgold mr-1.5"></i>付款支持：現金 ＆ 銀行轉帳
+        </div>
+      </div>
+
+      <!-- 3 Interactive Delivery Method Tabs -->
+      <div id="deliveryTabs" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+      <!-- Active Delivery Method Detail Panel -->
+      <div id="deliveryDetailPanel" class="bg-deepsurface/85 border border-warmgold/30 rounded-2xl p-5 sm:p-6"></div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE LINE APPOINTMENT & INQUIRY HELPER ==================== -->
+    <section id="reserve" class="bg-deepcard border border-warmgold/35 rounded-3xl p-6 sm:p-8 shadow-gold-glow">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-5 space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linegreen/20 border border-linegreen/40 text-linegreen text-xs font-bold">
+            <i class="fa-brands fa-line"></i> LINE 快速預約小幫手
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">一鍵預約賞魚 ＆ 問魚訊息產生器</h2>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            選擇您的需求並填寫預計時段，系統會自動產生禮貌完整的預約訊息並複製，一鍵即可跳轉開啟老闆 LINE（<span class="text-linegreen font-mono font-bold">0987300195</span>）貼上發送！
+          </p>
+          <div class="p-3.5 rounded-2xl bg-deepsurface/85 border border-warmgold/35 text-xs text-champagne space-y-1">
+            <div class="font-bold"><i class="fa-solid fa-bell mr-1.5"></i>貼心預約提醒：</div>
+            <div>• 營業時間：14:00 - 20:30</div>
+            <div>• 假日建議提前預約・遠道而來建議預約！</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-deepsurface/80 border border-white/10 rounded-2xl p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-champagne mb-1.5">1. 選擇預約或詢問項目</label>
+              <select id="inquiryType" onchange="updateGeneratedMessage()" class="w-full bg-deepbg border border-white/15 focus:border-warmgold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                <option value="假日提前預約賞魚">假日提前預約賞魚</option>
+                <option value="遠道而來專程預約">遠道而來專程預約</option>
+                <option value="平日現場賞魚（14:00-20:30）">平日現場賞魚（14:00-20:30）</option>
+                <option value="詢問精品蘭壽／宅配空軍一號">詢問精品蘭壽／宅配空軍一號</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-champagne mb-1.5">2. 自訂日期時段與備註（選填）</label>
+              <input id="inquiryNote" type="text" oninput="updateGeneratedMessage()" placeholder="例如：本週六下午 3 點左右、2 位" class="w-full bg-deepbg border border-white/15 focus:border-warmgold rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-400 mb-1.5">自動產生訊息預覽（可直接編輯微調）：</label>
+            <textarea id="generatedMessageBox" rows="3" class="w-full bg-deepbg/90 border border-warmgold/30 rounded-xl p-3 text-xs sm:text-sm text-gray-100 leading-relaxed outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="copyAndOpenLine()" class="flex-1 min-w-[220px] py-3.5 px-5 rounded-2xl bg-linegreen hover:brightness-110 text-white font-black text-sm sm:text-base shadow-line-glow transition active:scale-[0.98] flex items-center justify-center gap-2">
+              <i class="fa-brands fa-line text-xl"></i> 複製訊息並開啟老闆 LINE
+            </button>
+            <button type="button" onclick="copyGeneratedOnly()" class="py-3.5 px-4 rounded-2xl bg-deepbg hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-gray-200 transition">
+              <i class="fa-regular fa-copy mr-1"></i> 僅複製文字
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. COMPLETE FOOTER OFFICIAL CHANNELS SECTION ==================== -->
+    <section class="bg-deepcard border border-white/15 rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-white p-0.5 border border-warmgold/70 shrink-0 flex items-center justify-center overflow-hidden">
+            <img
+              src="1000137127.jpg"
+              alt="高雄海祥水族"
+              class="w-full h-full object-contain"
+              onerror="handleAvatarFallback(this, 'sm')"
+            />
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-white">高雄海祥水族｜HAI XIANG AQUARIUM</h3>
+            <p class="text-xs text-gray-400 mt-0.5">高雄市左營區文恩路 20 號 1 樓 ｜ 營業時間 14:00 - 20:30</p>
+          </div>
+        </div>
+        <button type="button" onclick="copyFullBusinessCard()" class="px-4 py-2.5 rounded-xl btn-gold text-xs sm:text-sm font-black shadow-gold-glow transition">
+          <i class="fa-regular fa-copy mr-1.5"></i>一鍵複製完整店家名片
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <a href="tel:0987300195" class="p-3.5 rounded-2xl bg-deepsurface/85 hover:bg-deepsurface border border-white/10 flex items-center gap-3 transition">
+          <i class="fa-solid fa-phone text-warmgold text-lg"></i>
+          <div>
+            <div class="text-gray-400">老闆電話</div>
+            <div class="font-black text-white font-mono text-sm">0987300195</div>
+          </div>
+        </a>
+
+        <a href="https://line.me/ti/p/~0987300195" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-deepsurface/85 hover:bg-deepsurface border border-linegreen/35 flex items-center gap-3 transition">
+          <i class="fa-brands fa-line text-linegreen text-xl"></i>
+          <div>
+            <div class="text-gray-400">老闆 LINE ID</div>
+            <div class="font-black text-linegreen font-mono text-sm">0987300195</div>
+          </div>
+        </a>
+
+        <a href="https://www.facebook.com/share/1A6ugsyPRE/" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-deepsurface/85 hover:bg-deepsurface border border-[#1877F2]/40 flex items-center gap-3 transition">
+          <i class="fa-brands fa-facebook text-[#3b82f6] text-xl"></i>
+          <div>
+            <div class="text-gray-400">Facebook</div>
+            <div class="font-black text-blue-200 text-sm">FB 官方粉專</div>
+          </div>
+        </a>
+
+        <a href="https://youtube.com/@neng1031?si=3W0owg5fNAWjvwI-" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-deepsurface/85 hover:bg-deepsurface border border-[#FF0000]/40 flex items-center gap-3 transition">
+          <i class="fa-brands fa-youtube text-[#ef4444] text-xl"></i>
+          <div>
+            <div class="text-gray-400">YouTube</div>
+            <div class="font-black text-rose-200 text-sm">海祥賞魚頻道</div>
+          </div>
+        </a>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=高雄市左營區文恩路20號1樓" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-deepsurface/85 hover:bg-deepsurface border border-warmgold/35 flex items-center gap-3 transition">
+          <i class="fa-solid fa-location-dot text-warmgold text-lg"></i>
+          <div>
+            <div class="text-gray-400">左營門市地址</div>
+            <div class="font-black text-champagne text-sm">文恩路 20 號 1 樓</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PERMANENT STICKY BOTTOM QUICK DOCK ==================== -->
+  <footer class="fixed bottom-0 left-0 right-0 z-50 bg-deepcard/95 backdrop-blur-xl border-t border-warmgold/35 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+    <div class="max-w-6xl mx-auto px-2 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <!-- Desktop Brand Info with Uncropped Original Avatar -->
+      <div class="hidden lg:flex items-center gap-2.5 text-xs text-gray-300">
+        <div class="w-8 h-8 rounded-xl bg-white p-0.5 border border-warmgold/70 shrink-0 flex items-center justify-center overflow-hidden">
+          <img
+            src="1000137127.jpg"
+            alt="高雄海祥水族"
+            class="w-full h-full object-contain"
+            onerror="handleAvatarFallback(this, 'sm')"
+          />
+        </div>
+        <span class="font-black text-white">高雄海祥水族</span>
+        <span class="text-gray-600">|</span>
+        <span class="text-champagne">14:00-20:30（假日/遠道建議預約）</span>
+      </div>
+
+      <!-- 5 Permanent Quick Channels -->
+      <div class="flex-1 lg:flex-none grid grid-cols-5 gap-1.5 sm:gap-2">
+        <a href="https://www.facebook.com/share/1A6ugsyPRE/" target="_blank" rel="noopener" class="flex flex-col sm:flex-row items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-[#1877F2]/20 hover:bg-[#1877F2]/40 border border-[#1877F2]/45 text-blue-200 text-[10px] sm:text-xs font-bold transition">
+          <i class="fa-brands fa-facebook text-sm text-[#3b82f6]"></i>
+          <span>FB官網</span>
+        </a>
+        <a href="https://youtube.com/@neng1031?si=3W0owg5fNAWjvwI-" target="_blank" rel="noopener" class="flex flex-col sm:flex-row items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-[#FF0000]/20 hover:bg-[#FF0000]/40 border border-[#FF0000]/45 text-rose-200 text-[10px] sm:text-xs font-bold transition">
+          <i class="fa-brands fa-youtube text-sm text-[#ef4444]"></i>
+          <span>YouTube</span>
+        </a>
+        <button type="button" onclick="openLineQuickModal()" class="flex flex-col sm:flex-row items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-linegreen/20 hover:bg-linegreen/40 border border-linegreen/50 text-emerald-200 text-[10px] sm:text-xs font-bold transition">
+          <i class="fa-brands fa-line text-sm text-linegreen"></i>
+          <span>老闆LINE</span>
+        </button>
+        <a href="tel:0987300195" class="flex flex-col sm:flex-row items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-warmgold/15 hover:bg-warmgold/35 border border-warmgold/45 text-champagne text-[10px] sm:text-xs font-bold transition">
+          <i class="fa-solid fa-phone text-sm text-warmgold"></i>
+          <span>0987300195</span>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=高雄市左營區文恩路20號1樓" target="_blank" rel="noopener" class="flex flex-col sm:flex-row items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-deepsurface hover:bg-white/15 border border-white/15 text-gray-200 text-[10px] sm:text-xs font-bold transition">
+          <i class="fa-solid fa-location-dot text-sm text-warmgold"></i>
+          <span>左營店址</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVE LOGIC ==================== -->
+  <script>
+    // ==================== 1. UNCROPPED AVATAR FALLBACK (IF LOCAL FILE NOT FOUND YET) ====================
+    function handleAvatarFallback(imgEl, size) {
+      imgEl.onerror = null;
+      // High-res uncropped SVG matching the red-background yellow "海祥" Ranchu emblem
+      const svgMarkup = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+          <rect width="300" height="300" fill="#FFFFFF"/>
+          <circle cx="150" cy="172" r="116" fill="#B91C1C" stroke="#0A0A0A" stroke-width="10"/>
+          <!-- Yellow "海祥" top badge -->
+          <rect x="24" y="14" width="252" height="76" rx="34" fill="#0A0A0A"/>
+          <text x="150" y="68" text-anchor="middle" font-family="'Noto Sans TC', sans-serif" font-weight="900" font-size="60" fill="#FACC15" letter-spacing="10">海祥</text>
+          <!-- White Line-Art Ranchu -->
+          <path d="M84 185 C86 135, 132 120, 182 130 C216 136, 236 154, 236 178 C236 202, 214 220, 178 226 C132 234, 86 220, 84 185 Z" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+          <path d="M84 185 C62 156, 40 156, 36 176 C48 184, 54 186, 66 186 C54 186, 48 188, 36 196 C40 216, 62 216, 84 185 Z" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+          <circle cx="212" cy="168" r="5" fill="#FFFFFF"/>
+          <path d="M126 155 Q136 168 126 180 M146 150 Q156 168 146 185 M166 152 Q176 168 166 184 M136 184 Q146 198 136 210 M156 184 Q166 198 156 210" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      `;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgMarkup);
+      if (size === 'lg') {
+        const hint = document.getElementById('avatarFolderHint');
+        if (hint) hint.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 2. SMOOTH YOUTUBE FACADE GUIDE DATA ====================
+    const VIDEO_GUIDES = [
+      {
+        id: 'b_lnPifnIQk',
+        badge: '教學影片 01',
+        duration: '06:01',
+        title: '如何照顧金魚',
+        subtitle: '日常水質維護、換水與過濾系統清潔重點',
+        thumbUrl: 'https://i.ytimg.com/vi/b_lnPifnIQk/hqdefault.jpg',
+        watchUrl: 'https://youtu.be/b_lnPifnIQk?si=24W07NJqnmvqQmgh',
+        points: [
+          '日常水質維護與規律換水節奏，保持水體清澈溶氧充足。',
+          '過濾系統與白棉、濾材的正確清潔方式，維持穩定硝化菌相。',
+          '從游姿、食慾與體表細節觀察魚隻健康狀態的基礎照顧觀念。'
+        ]
+      },
+      {
+        id: 'mwwVSVsnW2A',
+        badge: '教學影片 02',
+        duration: '12:41',
+        title: '養金魚要知道的事',
+        subtitle: '新魚入缸靜養適應、黑缸發色與出貨影片確認',
+        thumbUrl: 'https://i.ytimg.com/vi/mwwVSVsnW2A/hqdefault.jpg',
+        watchUrl: 'https://youtu.be/mwwVSVsnW2A?si=qiuQctnabk7i4cem',
+        points: [
+          '新魚入缸重在環境適應，剛到家切勿急著餵食造成腸胃負擔。',
+          '水質穩定與定期換水勝過隨意下藥；深色／黑缸有助穩定花色表現。',
+          '宅配出貨前皆會拍攝影片確認魚況，讓魚友收魚更安心。'
+        ]
+      },
+      {
+        id: '5GSRVQVmv3U',
+        badge: '教學影片 03',
+        duration: '01:32',
+        title: '如何篩選適合自己的魚',
+        subtitle: '依飼養目標與魚缸空間挑選看順眼的有緣愛魚',
+        thumbUrl: 'https://i.ytimg.com/vi/5GSRVQVmv3U/hqdefault.jpg',
+        watchUrl: 'https://youtu.be/5GSRVQVmv3U?si=ePT6B_qFkTiZzFBY',
+        points: [
+          '先確認自己的飼養目標（純觀賞或享受養大養胖的樂趣）與魚缸尺寸空間。',
+          '挑選自己看順眼的魚最實在，成魚重在維持好狀態，潛力魚則有更大體態變化空間。'
+        ]
+      }
+    ];
+
+    let activeVideoId = 'b_lnPifnIQk';
+    let isVideoPlaying = false;
+
+    function renderVideoSection() {
+      const current = VIDEO_GUIDES.find(v => v.id === activeVideoId) || VIDEO_GUIDES[0];
+
+      // 1. Render Stage (Facade Thumbnail OR Active Playing Iframe)
+      const stage = document.getElementById('videoStageContainer');
+      if (isVideoPlaying) {
+        stage.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${current.id}?autoplay=1&rel=0&playsinline=1"
+            title="${current.title}"
+            class="w-full h-full border-0"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+      } else {
+        stage.innerHTML = `
+          <button type="button" onclick="playCurrentVideo()" class="group relative w-full h-full block text-left focus:outline-none">
+            <img
+              src="${current.thumbUrl}"
+              alt="${current.title}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x450/060B14/D4AF37?text=${encodeURIComponent(current.title)}';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/15 group-hover:bg-black/35 transition"></div>
+            <!-- Center Large Red YouTube Play Button -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-2.5">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FF0000] group-hover:scale-110 transition shadow-[0_0_30px_rgba(255,0,0,0.65)] flex items-center justify-center text-white text-2xl sm:text-3xl pl-1">
+                <i class="fa-solid fa-play"></i>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-black/75 border border-white/20 text-white text-xs font-bold">
+                點擊立即播放影片（${current.duration}）
+              </span>
+            </div>
+            <!-- Bottom Overlay Title -->
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
+              <span class="text-sm sm:text-base font-black text-white drop-shadow">${current.title}</span>
+              <span class="px-2 py-0.5 rounded bg-black/80 text-champagne text-xs font-mono font-bold">${current.duration}</span>
+            </div>
+          </button>
+        `;
+      }
+
+      // 2. Update Info & External YouTube App Link
+      document.getElementById('activeVideoBadge').textContent = current.badge;
+      document.getElementById('activeVideoDurationBadge').textContent = current.duration;
+      document.getElementById('activeVideoTitle').textContent = current.title;
+      document.getElementById('activeVideoAppBtn').href = current.watchUrl;
+
+      document.getElementById('activeVideoPoints').innerHTML = current.points.map(pt => `
+        <li class="flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-check text-warmgold mt-1 shrink-0 text-xs"></i>
+          <span>${pt}</span>
+        </li>
+      `).join('');
+
+      // 3. Render Bottom 3 Large Touch-Friendly Switcher Cards
+      const grid = document.getElementById('videoSelectorGrid');
+      grid.innerHTML = VIDEO_GUIDES.map(v => {
+        const selected = v.id === current.id;
+        return `
+          <button type="button" onclick="selectVideoGuide('${v.id}')" class="group text-left rounded-2xl overflow-hidden border transition-all flex flex-col ${
+            selected
+              ? 'bg-deepsurface border-warmgold shadow-gold-glow'
+              : 'bg-deepsurface/45 hover:bg-deepsurface/80 border-white/10 hover:border-warmgold/50'
+          }">
+            <div class="relative aspect-video w-full bg-black overflow-hidden">
+              <img
+                src="${v.thumbUrl}"
+                alt="${v.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                onerror="this.onerror=null;this.src='https://placehold.co/480x270/060B14/D4AF37?text=${encodeURIComponent(v.title)}';"
+              />
+              <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition"></div>
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                selected ? 'btn-gold' : 'bg-black/80 text-white border border-white/15'
+              }">${selected ? '● 播放中' : v.badge}</span>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/85 text-white text-[11px] font-mono font-bold">${v.duration}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div class="text-base font-black ${selected ? 'text-champagne' : 'text-white'} group-hover:text-champagne transition">${v.title}</div>
+              <div class="text-xs text-gray-400 mt-1 line-clamp-2">${v.subtitle}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function playCurrentVideo() {
+      isVideoPlaying = true;
+      renderVideoSection();
+    }
+
+    function selectVideoGuide(videoId) {
+      activeVideoId = videoId;
+      isVideoPlaying = true; // Auto-play immediately when switching cards for effortless UX
+      renderVideoSection();
+    }
+
+    function copyActiveVideoUrl() {
+      const current = VIDEO_GUIDES.find(v => v.id === activeVideoId) || VIDEO_GUIDES[0];
+      copyText(current.watchUrl, `「${current.title}」影片連結`);
+    }
+
+    // ==================== 3. INTERACTIVE DELIVERY & PAYMENT TABS ====================
+    const DELIVERY_METHODS = [
+      {
+        id: 'store',
+        icon: 'fa-store',
+        title: '現場賞魚自取',
+        tag: '推薦親臨挑選',
+        summary: '歡迎蒞臨高雄市左營區文恩路 20 號 1 樓現場賞魚，現場挑選最合眼緣的進口精品蘭壽，純氧打包安心帶回。',
+        bullets: [
+          '營業時間：每日 14:00 - 20:30（假日建議提前預約・遠道而來建議預約！）。',
+          '現場提供專業打氧打包服務，確保愛魚返家途中水質與溶氧穩定。',
+          '現場取魚支持現金付款及銀行轉帳。'
+        ]
+      },
+      {
+        id: 'blackcat',
+        icon: 'fa-truck-fast',
+        title: '黑貓宅配（隔日到貨）',
+        tag: '全台本島宅配',
+        summary: '外縣市魚友免奔波！採用加厚雙層魚袋＋純氧灌充＋保麗龍箱專業防護打包，全台本島宅配隔日送達府上。',
+        bullets: [
+          '出貨前皆會拍攝確認魚況，確認狀態健康飽滿後才進行封箱寄出。',
+          '依季節氣溫妥善控溫包裝，降低長途運輸緊迫。',
+          '支持銀行轉帳付款，確認款項後立即安排寄送時段。'
+        ]
+      },
+      {
+        id: 'airforce',
+        icon: 'fa-bus',
+        title: '空軍一號（當日到站自取）',
+        tag: '當日快速抵達',
+        summary: '適合沿線站點取貨的魚友，大幅縮短運輸時間，當日寄出、當日站點親領，讓愛魚以最佳狀態安全抵達新家。',
+        bullets: [
+          '當日班車快速送達指定站點，減少魚隻在袋中停留的時間。',
+          '寄出後提供班次與抵達時間通知，方便您準時前往站點領取。',
+          '支持銀行轉帳付款，歡迎透過 LINE 與老闆確認最近取貨站點。'
+        ]
+      }
+    ];
+
+    let activeDeliveryId = 'store';
+
+    function renderDeliveryGuide() {
+      const tabsEl = document.getElementById('deliveryTabs');
+      const panelEl = document.getElementById('deliveryDetailPanel');
+      const current = DELIVERY_METHODS.find(d => d.id === activeDeliveryId) || DELIVERY_METHODS[0];
+
+      tabsEl.innerHTML = DELIVERY_METHODS.map(d => {
+        const active = d.id === current.id;
+        return `
+          <button type="button" onclick="selectDeliveryMethod('${d.id}')" class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 ${
+            active
+              ? 'bg-deepsurface border-warmgold shadow-gold-glow'
+              : 'bg-deepsurface/45 hover:bg-deepsurface/80 border-white/10 hover:border-warmgold/45'
+          }">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl ${active ? 'btn-gold' : 'bg-white/10 text-warmgold'} flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid ${d.icon}"></i>
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-black ${active ? 'text-champagne' : 'text-white'}">${d.title}</div>
+                <div class="text-[11px] text-gray-400">${d.tag}</div>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs ${active ? 'text-warmgold' : 'text-gray-500'}"></i>
+          </button>
+        `;
+      }).join('');
+
+      panelEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+              <i class="fa-solid ${current.icon} text-warmgold"></i>
+              <span>${current.title}</span>
+            </h3>
+            <span class="px-3 py-1 rounded-full bg-warmgold/15 border border-warmgold/40 text-champagne text-xs font-bold">${current.tag}</span>
+          </div>
+          <p class="text-sm text-gray-200 leading-relaxed">${current.summary}</p>
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-300 pt-2 border-t border-white/10">
+            ${current.bullets.map(b => `
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-warmgold mt-1 shrink-0"></i>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function selectDeliveryMethod(id) {
+      activeDeliveryId = id;
+      renderDeliveryGuide();
+    }
+
+    // ==================== 4. CLIPBOARD, TOAST & MODAL HELPERS ====================
+    function showToast(title, message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto toast-enter bg-deepcard/95 backdrop-blur-md border border-warmgold/60 shadow-gold-glow rounded-2xl p-3.5 flex items-start gap-3';
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-warmgold/20 text-champagne flex items-center justify-center shrink-0 mt-0.5">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-black text-champagne">${title}</div>
+          <p class="text-xs text-gray-200 mt-0.5 leading-relaxed">${message}</p>
+        </div>
+      `;
+      container.prepend(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.35s, transform 0.35s';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-14px)';
+        setTimeout(() => toast.remove(), 350);
+      }, 4200);
+    }
+
+    function copyText(text, label = '內容') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製${label}`, `「${text}」已複製到剪貼簿！`);
+      } catch (e) {
+        showToast(`請手動複製${label}`, text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyFullBusinessCard() {
+      const cardText = [
+        '【高雄海祥水族｜HAI XIANG AQUARIUM】',
+        '🐟 主打魚種：進口精品蘭壽',
+        '✨ 服務特色：實體店面現場賞魚｜可宅配可空軍一號｜支持現金及轉帳',
+        '⏰ 營業時間：14:00 - 20:30（假日建議提前預約・遠道而來建議預約！）',
+        '📍 店家地址：高雄市左營區文恩路 20 號 1 樓',
+        '📞 老闆電話：0987300195',
+        '💬 老闆 LINE ID：0987300195',
+        '📘 FB 官網：https://www.facebook.com/share/1A6ugsyPRE/',
+        '▶️ YouTube 頻道：https://youtube.com/@neng1031?si=3W0owg5fNAWjvwI-'
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = cardText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製海祥水族完整店家名片', '包含地址、營業時間、預約提醒、LINE、電話與 FB/YT 連結，可直接貼上分享！');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showModal(title, htmlBody, actions = []) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = htmlBody;
+      const actDiv = document.getElementById('modalActions');
+      actDiv.innerHTML = '';
+      actions.forEach(a => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = a.label;
+        if (a.style === 'line') btn.className = 'px-4 py-2 rounded-xl bg-linegreen text-white text-xs font-black';
+        else btn.className = 'px-4 py-2 rounded-xl bg-deepsurface border border-white/15 text-gray-300 text-xs font-bold';
+        btn.onclick = a.onClick;
+        actDiv.appendChild(btn);
+      });
+      const modal = document.getElementById('infoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('infoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openLineQuickModal() {
+      showModal(
+        '聯繫高雄海祥水族老闆 LINE',
+        `<div class="space-y-3">
+          <p>歡迎加入老闆 LINE 詢問進口精品蘭壽、確認宅配／空軍一號寄送或預約現場賞魚！</p>
+          <div class="bg-deepsurface border border-linegreen/45 rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-gray-400">老闆 LINE ID</div>
+              <div class="text-xl font-black text-linegreen font-mono tracking-wider">0987300195</div>
+            </div>
+            <button type="button" onclick="copyText('0987300195', '老闆 LINE ID')" class="px-3.5 py-2 rounded-xl bg-linegreen text-white text-xs font-black">
+              複製 ID
+            </button>
+          </div>
+          <div class="text-xs text-champagne bg-warmgold/15 border border-warmgold/35 rounded-xl p-2.5">
+            ✨ 營業時間 14:00 - 20:30（假日建議提前預約・遠道而來建議預約！）
+          </div>
+        </div>`,
+        [
+          { label: '關閉', style: 'secondary', onClick: closeModal },
+          { label: '開啟 LINE 加好友', style: 'line', onClick: () => { window.open('https://line.me/ti/p/~0987300195', '_blank'); closeModal(); } }
+        ]
+      );
+    }
+
+    // ==================== 5. LIVE BUSINESS HOURS CHECKER (14:00 - 20:30) ====================
+    function updateLiveBusinessHours() {
+      const now = new Date();
+      const totalMins = now.getHours() * 60 + now.getMinutes();
+      const openMins = 14 * 60;       // 14:00
+      const closeMins = 20 * 60 + 30; // 20:30
+      const badge = document.getElementById('liveOpenStatusBadge');
+      if (!badge) return;
+
+      if (totalMins >= openMins && totalMins < closeMins) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-linegreen/20 border border-linegreen/50 text-emerald-300 text-[11px] font-bold';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-linegreen animate-pulse"></span><span>營業中 (至20:30)</span>`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-warmgold/15 border border-warmgold/40 text-champagne text-[11px] font-bold';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-warmgold"></span><span>休息中・14:00開門</span>`;
+      }
+    }
+
+    // ==================== 6. INTERACTIVE LINE APPOINTMENT HELPER ====================
+    function updateGeneratedMessage() {
+      const type = document.getElementById('inquiryType').value;
+      const note = document.getElementById('inquiryNote').value.trim();
+      const noteLine = note ? `\n預計時段／備註：${note}` : '';
+      const msg = `海祥老闆您好！我想洽詢「${type}」相關事宜。${noteLine}\n請問方便聯繫嗎？謝謝老闆！`;
+      document.getElementById('generatedMessageBox').value = msg;
+    }
+
+    function copyGeneratedOnly() {
+      const msg = document.getElementById('generatedMessageBox').value.trim();
+      if (!msg) return;
+      copyText(msg, '預約詢問訊息');
+    }
+
+    function copyAndOpenLine() {
+      const msg = document.getElementById('generatedMessageBox').value.trim();
+      if (msg) {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      showToast('已複製預約訊息！正在前往 LINE', '請直接在海祥老闆 LINE（0987300195）對話框貼上發送即可！');
+      setTimeout(() => {
+        window.open('https://line.me/ti/p/~0987300195', '_blank');
+      }, 550);
+    }
+
+    // ==================== INITIALIZATION ====================
+    renderVideoSection();
+    renderDeliveryGuide();
+    updateLiveBusinessHours();
+    updateGeneratedMessage();
+  </script>
+</body>
+</html>
